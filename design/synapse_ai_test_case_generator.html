@@ -1,0 +1,632 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Case Generation — SYNAPSE AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#080B12',
+        'surface-container-low': '#101722',
+        'surface-container': '#151F2C',
+        'surface-container-high': '#1D2A3B',
+        'on-surface': '#F5F7FA',
+        'on-surface-variant': '#9AA8B9',
+        'outline': '#2A3648',
+        'outline-variant': '#182231',
+        'primary': '#42DDF2',
+        'on-primary': '#080B12',
+        'primary-container': '#0D2B36',
+        'on-primary-container': '#B7EDFF',
+        'secondary': '#8978FF',
+        'on-secondary': '#080B12',
+        'secondary-container': '#1D1938',
+        'on-secondary-container': '#C8BFFF',
+        'highlight': '#B7EDFF',
+        'on-highlight': '#080B12',
+        'pass': '#42D6A0',
+        'on-pass': '#080B12',
+        'pass-container': '#0D2B24',
+        'on-pass-container': '#42D6A0',
+        'fail': '#FF667A',
+        'on-fail': '#080B12',
+        'fail-container': '#30141E',
+        'on-fail-container': '#FF667A',
+        'warning': '#F5B84B',
+        'on-warning': '#080B12',
+        'warning-container': '#2D2211',
+        'on-warning-container': '#F5B84B',
+        'neutral-container': '#161F2D',
+        'on-neutral-container': '#9AA8B9',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '48px',
+        'section-lg': '80px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['60px', { lineHeight: '66px', letterSpacing: '-1.5px', fontWeight: '600' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-1.1px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.72px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.52px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.36px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.18px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.48px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .neural-atmosphere {
+      background:
+        radial-gradient(ellipse 65% 55% at 50% 45%, rgba(137, 120, 255, 0.14) 0%, rgba(8, 11, 18, 0) 68%),
+        radial-gradient(ellipse 50% 45% at 22% 55%, rgba(66, 221, 242, 0.10) 0%, rgba(8, 11, 18, 0) 65%);
+    }
+    .neural-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(137, 120, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(66, 221, 242, 0.07) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+    .glass-pane-cyan {
+      background: linear-gradient(180deg, rgba(16, 23, 34, 0.82) 0%, rgba(11, 16, 25, 0.88) 100%);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(42, 54, 72, 0.85);
+      border-top: 2px solid rgba(66, 221, 242, 0.7);
+      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(66, 221, 242, 0.12);
+      transition: border-color 220ms ease-out, box-shadow 220ms ease-out, background 220ms ease-out;
+    }
+    .glass-pane-cyan:focus-within {
+      border-color: rgba(66, 221, 242, 0.65);
+      border-top-color: #42DDF2;
+      box-shadow: 0 0 0 1px rgba(66, 221, 242, 0.28), 0 0 32px -8px rgba(66, 221, 242, 0.28), inset 0 1px 0 rgba(66, 221, 242, 0.2);
+    }
+    .glass-pane-violet {
+      background: linear-gradient(180deg, rgba(16, 23, 34, 0.78) 0%, rgba(11, 16, 25, 0.86) 100%);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(42, 54, 72, 0.85);
+      border-top: 2px solid rgba(137, 120, 255, 0.6);
+      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(137, 120, 255, 0.12);
+      transition: border-color 220ms ease-out, box-shadow 220ms ease-out, background 220ms ease-out;
+    }
+    .glass-pane-violet:focus-within {
+      border-color: rgba(137, 120, 255, 0.6);
+      border-top-color: #8978FF;
+      box-shadow: 0 0 0 1px rgba(137, 120, 255, 0.25), 0 0 32px -8px rgba(137, 120, 255, 0.24), inset 0 1px 0 rgba(137, 120, 255, 0.2);
+    }
+    .editor-scroll::-webkit-scrollbar { width: 6px; }
+    .editor-scroll::-webkit-scrollbar-track { background: transparent; }
+    .editor-scroll::-webkit-scrollbar-thumb { background: rgba(42, 54, 72, 0.8); border-radius: 9999px; }
+    .editor-scroll::-webkit-scrollbar-thumb:hover { background: rgba(66, 221, 242, 0.5); }
+    @keyframes pulseStage {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+    .stage-running { animation: pulseStage 1.1s ease-in-out infinite; }
+    @keyframes ecuCorePulse {
+      0%, 100% { opacity: 0.72; }
+      50% { opacity: 1; }
+    }
+    .ecu-core-pulse { animation: ecuCorePulse 3.2s ease-in-out infinite; }
+    @keyframes enterUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .enter-1 { animation: enterUp 360ms cubic-bezier(0.2, 0, 0, 1) both; }
+    .enter-2 { animation: enterUp 420ms 70ms cubic-bezier(0.2, 0, 0, 1) both; }
+    .enter-3 { animation: enterUp 460ms 140ms cubic-bezier(0.2, 0, 0, 1) both; }
+    @media (prefers-reduced-motion: reduce) {
+      .stage-running, .ecu-core-pulse, .enter-1, .enter-2, .enter-3 { animation: none !important; opacity: 1 !important; transform: none !important; }
+      * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col antialiased selection:bg-primary/20 selection:text-primary" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Shared Floating Engineering Navigation -->
+  <header class="sticky top-0 z-40 w-full bg-surface/85 backdrop-blur-md">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 min-h-[76px] py-2.5 flex flex-wrap md:flex-nowrap items-center justify-between gap-3">
+      <!-- LEFT: Brand Identity -->
+      <div class="md:flex-1 flex items-center">
+        <a href="../home/HomeLanding.html" class="inline-flex items-center gap-3 shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+          <span class="w-9 h-9 rounded bg-surface-container-low border border-primary/35 shadow-[0_0_18px_-4px_rgba(66,221,242,0.45)] flex items-center justify-center shrink-0 transition-all duration-state-change group-hover:border-primary group-hover:shadow-[0_0_22px_-3px_rgba(66,221,242,0.6)]">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="6" y="6" width="12" height="12" rx="2" stroke="#42DDF2" stroke-width="1.6"></rect>
+              <rect x="9.5" y="9.5" width="5" height="5" rx="0.75" fill="#8978FF" class="ecu-core-pulse"></rect>
+              <path d="M9 2V6M15 2V6M9 18V22M15 18V22M2 9H6M2 15H6M18 9H22M18 15H22" stroke="#42DDF2" stroke-width="1.5" stroke-linecap="round"></path>
+            </svg>
+          </span>
+          <span class="flex flex-col gap-0.5">
+            <span class="font-headline text-title-md tracking-tight text-on-surface leading-none" data-design-text-token="title-md">SYNAPSE AI</span>
+            <span class="hidden sm:block font-mono text-mono-sm text-primary/90 tracking-widest uppercase leading-none" data-design-text-token="mono-sm">AUTOMOTIVE INTELLIGENCE</span>
+          </span>
+        </a>
+      </div>
+
+      <!-- CENTER: Contained Navigation Capsule -->
+      <nav aria-label="Primary" class="order-3 w-full md:order-2 md:w-auto flex justify-center">
+        <div class="inline-flex items-center gap-1 p-1 rounded-full bg-surface-container-low/90 border border-outline shadow-inner">
+          <a href="../home/HomeLanding.html" class="px-4 py-1.5 rounded-full border border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container/70 font-label text-label-sm transition-all duration-state-change" data-design-text-token="label-sm">Home</a>
+          <a href="../generator/TestCaseGenerator.html" aria-current="page" class="px-4 py-1.5 rounded-full bg-primary-container/80 text-primary border border-primary/35 shadow-[0_0_14px_-4px_rgba(66,221,242,0.35)] font-label text-label-sm transition-all duration-state-change" data-design-text-token="label-sm">Generator</a>
+          <a href="../results/VerificationResults.html" class="px-4 py-1.5 rounded-full border border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container/70 font-label text-label-sm transition-all duration-state-change" data-design-text-token="label-sm">Results</a>
+        </div>
+      </nav>
+
+      <!-- RIGHT: Primary Action -->
+      <div class="order-2 md:order-3 md:flex-1 flex justify-end">
+        <!-- COMPONENT: button-primary -->
+        <a href="../generator/TestCaseGenerator.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-gradient-to-r from-primary to-highlight text-on-primary font-label text-label-lg shrink-0 transition-all duration-state-change hover:opacity-95 hover:shadow-[0_0_20px_-4px_rgba(66,221,242,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="label-lg">Start Verification</span>
+          <span class="material-symbols-outlined text-[17px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+    <div class="h-px w-full bg-gradient-to-r from-transparent via-primary/45 to-transparent" aria-hidden="true"></div>
+  </header>
+
+  <main class="relative flex-1 overflow-hidden neural-atmosphere neural-grid-bg flex flex-col">
+    <!-- Animated Neural Network Backdrop -->
+    <canvas id="neuralCanvas" aria-hidden="true" class="absolute inset-0 w-full h-full pointer-events-none opacity-85"></canvas>
+
+    <div class="relative z-10 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10 py-10 flex flex-col gap-8">
+      <!-- Page Introduction -->
+      <div class="enter-1 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="flex flex-col gap-2">
+          <span class="font-mono text-mono-sm text-primary uppercase tracking-widest" data-design-text-token="mono-sm">ENGINEERING WORKSPACE</span>
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface" data-design-text-token="display-lg">
+            What are we verifying today?
+          </h1>
+          <p class="font-body text-body-lg text-on-surface-variant max-w-2xl" data-design-text-token="body-lg">
+            Define your ECU requirement and optionally provide implementation behavior to generate structured verification scenarios.
+          </p>
+        </div>
+
+        <div class="inline-flex items-center gap-2.5 font-mono text-mono-sm text-pass self-start md:self-auto" data-design-text-token="mono-sm">
+          <span class="w-2 h-2 rounded-full bg-pass ecu-core-pulse" aria-hidden="true"></span>
+          <span>AI ENGINE READY</span>
+        </div>
+      </div>
+
+      <!-- Error Banner -->
+      <div id="errorBanner" hidden role="alert" class="border-l-2 border-fail bg-fail-container/60 backdrop-blur-md px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-r-sm">
+        <div class="flex items-start gap-3">
+          <span class="material-symbols-outlined text-[20px] text-fail mt-0.5" aria-hidden="true">error</span>
+          <div>
+            <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Requirement Specification Missing</p>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Enter an ECU requirement or select a sample scenario below to begin.</p>
+          </div>
+        </div>
+        <button id="loadPresetErrBtn" type="button" class="px-3.5 py-1.5 rounded bg-surface-container text-on-surface font-label text-label-sm hover:text-primary transition-colors self-start sm:self-center">
+          Load CAN Bus Heartbeat
+        </button>
+      </div>
+
+      <!-- Sample Requirement Selector (4 Compact Selectable Tiles) -->
+      <section aria-label="Sample Requirement Selector" class="enter-2 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-mono-sm text-on-surface-variant uppercase tracking-wider" data-design-text-token="mono-sm">SAMPLE ECU SCENARIOS</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant hidden sm:inline" data-design-text-token="mono-sm">Click a tile to populate editors</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <button type="button" data-preset="brake" class="preset-tile group text-left p-4 rounded-md bg-surface-container-low/90 backdrop-blur-md border border-outline-variant hover:border-primary/60 hover:-translate-y-0.5 transition-all duration-state-change flex items-start gap-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="w-9 h-9 rounded bg-surface-container border border-outline-variant flex items-center justify-center shrink-0 text-primary group-hover:border-primary/50 transition-colors">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">speed</span>
+            </span>
+            <span class="flex flex-col gap-1">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Brake Deceleration</span>
+              <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">AEB emergency braking &amp; TTC bounds</span>
+            </span>
+          </button>
+
+          <button type="button" data-preset="bms" class="preset-tile group text-left p-4 rounded-md bg-surface-container-low/90 backdrop-blur-md border border-outline-variant hover:border-primary/60 hover:-translate-y-0.5 transition-all duration-state-change flex items-start gap-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="w-9 h-9 rounded bg-surface-container border border-outline-variant flex items-center justify-center shrink-0 text-primary group-hover:border-primary/50 transition-colors">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">battery_charging_full</span>
+            </span>
+            <span class="flex flex-col gap-1">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">BMS Thermal Management</span>
+              <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Cell derating &amp; contactor trip</span>
+            </span>
+          </button>
+
+          <button type="button" data-preset="engine" class="preset-tile group text-left p-4 rounded-md bg-surface-container-low/90 backdrop-blur-md border border-outline-variant hover:border-primary/60 hover:-translate-y-0.5 transition-all duration-state-change flex items-start gap-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="w-9 h-9 rounded bg-surface-container border border-outline-variant flex items-center justify-center shrink-0 text-primary group-hover:border-primary/50 transition-colors">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">thermostat</span>
+            </span>
+            <span class="flex flex-col gap-1">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Engine Temperature</span>
+              <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Cooling fan hysteresis &amp; DTC log</span>
+            </span>
+          </button>
+
+          <button type="button" data-preset="can" class="preset-tile group text-left p-4 rounded-md bg-surface-container-low/90 backdrop-blur-md border border-outline-variant hover:border-primary/60 hover:-translate-y-0.5 transition-all duration-state-change flex items-start gap-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="w-9 h-9 rounded bg-surface-container border border-outline-variant flex items-center justify-center shrink-0 text-primary group-hover:border-primary/50 transition-colors">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">hub</span>
+            </span>
+            <span class="flex flex-col gap-1">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">CAN Bus Heartbeat</span>
+              <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Cyclic 500ms frame &amp; jitter timing</span>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Two-Column Code Editors -->
+      <section aria-label="Specification Editors" class="enter-2 grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Left Pane: Requirement / Specification (Required, Visually Prominent) -->
+        <div class="glass-pane-cyan rounded-md overflow-hidden flex flex-col shadow-lg">
+          <div class="px-5 py-3.5 border-b border-outline-variant flex items-center justify-between gap-3 bg-surface-container/50">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Requirement / Specification</h2>
+              <span class="px-2 py-0.5 rounded-sm bg-primary-container text-on-primary-container font-mono text-mono-sm uppercase" data-design-text-token="mono-sm">REQUIRED</span>
+            </div>
+            <button id="clearReqBtn" type="button" class="inline-flex items-center gap-1 px-2 py-1 rounded-sm font-mono text-mono-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors shrink-0">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">close</span>
+              <span>Clear</span>
+            </button>
+          </div>
+
+          <div class="flex flex-1 min-h-[250px]">
+            <div id="reqLineNumbers" aria-hidden="true" class="select-none py-4 px-3.5 text-right font-mono text-mono-md text-on-surface-variant/65 bg-surface/40 border-r border-outline-variant/50 w-12 shrink-0 leading-relaxed">
+              01<br>02<br>03
+            </div>
+            <label for="reqTextarea" class="sr-only">Requirement Specification</label>
+            <textarea id="reqTextarea" rows="9" placeholder="The telematics control unit shall transmit a heartbeat message (CAN ID 0x3A2) every 500ms ±50ms over CAN bus at 500kbps while ignition state is RUN..." class="editor-scroll w-full flex-1 bg-transparent border-0 py-4 px-4 font-mono text-mono-md text-on-surface placeholder:text-on-surface-variant/60 focus:ring-0 resize-y leading-relaxed"></textarea>
+          </div>
+
+          <div class="px-5 py-2.5 border-t border-outline-variant/70 bg-surface/30 flex items-center justify-between font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">
+            <span>SPEC.ECU</span>
+            <span id="reqCharCount" class="tabular-nums">0 chars</span>
+          </div>
+        </div>
+
+        <!-- Right Pane: Implementation Behavior (Optional) -->
+        <div class="glass-pane-violet rounded-md overflow-hidden flex flex-col">
+          <div class="px-5 py-3.5 border-b border-outline-variant flex items-center justify-between gap-3 bg-surface-container/30">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-secondary shrink-0" aria-hidden="true"></span>
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Implementation Behavior</h2>
+              <span class="px-2 py-0.5 rounded-sm bg-secondary-container text-on-secondary-container font-mono text-mono-sm uppercase" data-design-text-token="mono-sm">OPTIONAL</span>
+            </div>
+            <button id="clearImplBtn" type="button" class="inline-flex items-center gap-1 px-2 py-1 rounded-sm font-mono text-mono-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors shrink-0">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">close</span>
+              <span>Clear</span>
+            </button>
+          </div>
+
+          <div class="flex flex-1 min-h-[250px]">
+            <div id="implLineNumbers" aria-hidden="true" class="select-none py-4 px-3.5 text-right font-mono text-mono-md text-on-surface-variant/60 bg-surface/30 border-r border-outline-variant/50 w-12 shrink-0 leading-relaxed">
+              01<br>02<br>03
+            </div>
+            <label for="implTextarea" class="sr-only">Implementation Behavior</label>
+            <textarea id="implTextarea" rows="9" placeholder="The heartbeat frame 0x3A2 is transmitted every 600ms without jitter compensation..." class="editor-scroll w-full flex-1 bg-transparent border-0 py-4 px-4 font-mono text-mono-md text-on-surface placeholder:text-on-surface-variant/60 focus:ring-0 resize-y leading-relaxed"></textarea>
+          </div>
+
+          <div class="px-5 py-2.5 border-t border-outline-variant/70 bg-surface/20 flex items-center justify-between font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">
+            <span>IMPL.TRACE</span>
+            <span id="implCharCount" class="tabular-nums">0 chars</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Prominent Horizontal Generation Action Area -->
+      <section aria-label="Generate and Verify" class="enter-3 bg-surface-container-low/90 backdrop-blur-md border border-outline-variant rounded-md px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Ready to generate?</h2>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Your requirement will be analyzed and converted into structured test scenarios.
+          </p>
+        </div>
+
+        <button id="generateBtn" type="button" class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded bg-gradient-to-r from-secondary via-primary to-highlight text-on-primary font-label text-label-lg shrink-0 shadow-[0_0_24px_-4px_rgba(66,221,242,0.5)] transition-all duration-state-change hover:opacity-95 hover:shadow-[0_0_32px_-2px_rgba(137,120,255,0.65)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+          <span data-design-text-token="label-lg">Generate &amp; Verify</span>
+        </button>
+      </section>
+    </div>
+
+    <!-- Full-Workspace Loading Transition Overlay -->
+    <div id="loadingOverlay" hidden aria-live="polite" class="fixed inset-0 z-50 bg-surface/95 backdrop-blur-md flex items-center justify-center px-6">
+      <div class="max-w-xl w-full flex flex-col gap-8">
+        <div>
+          <span class="font-mono text-mono-sm text-primary uppercase tracking-widest" data-design-text-token="mono-sm">SYNAPSE ENGINE</span>
+          <h2 class="font-display text-headline-lg text-on-surface mt-2" data-design-text-token="headline-lg">Synthesizing Verification Suite</h2>
+        </div>
+
+        <div class="flex flex-col divide-y divide-outline-variant border-y border-outline-variant">
+          <div data-load-step="0" class="load-step py-4 flex items-center justify-between">
+            <span class="font-mono text-mono-md text-on-surface-variant" data-design-text-token="mono-md">Analyzing Requirements</span>
+            <span class="step-dot w-2.5 h-2.5 rounded-full bg-outline"></span>
+          </div>
+          <div data-load-step="1" class="load-step py-4 flex items-center justify-between">
+            <span class="font-mono text-mono-md text-on-surface-variant" data-design-text-token="mono-md">Generating Test Cases</span>
+            <span class="step-dot w-2.5 h-2.5 rounded-full bg-outline"></span>
+          </div>
+          <div data-load-step="2" class="load-step py-4 flex items-center justify-between">
+            <span class="font-mono text-mono-md text-on-surface-variant" data-design-text-token="mono-md">Verifying Implementation</span>
+            <span class="step-dot w-2.5 h-2.5 rounded-full bg-outline"></span>
+          </div>
+          <div data-load-step="3" class="load-step py-4 flex items-center justify-between">
+            <span class="font-mono text-mono-md text-on-surface-variant" data-design-text-token="mono-md">Preparing Results</span>
+            <span class="step-dot w-2.5 h-2.5 rounded-full bg-outline"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="relative z-10 border-t border-outline-variant bg-surface-container-low mt-auto">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="font-headline text-title-md text-on-surface shrink-0" data-design-text-token="title-md">SYNAPSE AI</span>
+        <span class="text-outline">/</span>
+        <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Embedded Automotive Software Verification</span>
+      </div>
+      <div class="flex items-center gap-6">
+        <a href="../home/HomeLanding.html" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface transition-colors" data-design-text-token="label-sm">Home</a>
+        <a href="../generator/TestCaseGenerator.html" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface transition-colors" data-design-text-token="label-sm">Generator</a>
+        <a href="../results/VerificationResults.html" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface transition-colors" data-design-text-token="label-sm">Verification Results</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const PRESETS = {
+        can: {
+          req: "The telematics control unit shall transmit a heartbeat message (CAN ID 0x3A2) every 500ms ±50ms over CAN bus at 500kbps while ignition state is RUN.",
+          impl: "The heartbeat frame 0x3A2 is transmitted every 600ms without jitter compensation, and transmission pauses only when ignition state transitions to OFF."
+        },
+        brake: {
+          req: "The AEB controller shall command full emergency deceleration (>= 0.85g) within 120ms when Time-To-Collision drops below 1.2s at vehicle speeds between 15km/h and 130km/h.",
+          impl: "Emergency deceleration is commanded at 0.88g within 95ms when TTC < 1.2s for speeds >= 15km/h, but speed upper bound check is clamped at 120km/h."
+        },
+        bms: {
+          req: "The Battery Management System shall limit discharge current to 50% when maximum cell temperature exceeds 55°C and open main contactors within 200ms if temperature reaches 65°C.",
+          impl: "Discharge current is derated to 50% above 55°C. Main contactors open within 180ms at 65°C threshold."
+        },
+        engine: {
+          req: "The ECM shall activate the primary cooling fan at 98°C coolant temperature, deactivate at 92°C hysteresis, and log DTC P0118 if sensor voltage exceeds 4.85V for > 500ms.",
+          impl: "Cooling fan activates at 98°C and deactivates at 92°C. DTC P0118 is logged immediately when sensor voltage exceeds 4.85V without debounce timer."
+        }
+      };
+
+      const reqEl = document.getElementById('reqTextarea');
+      const implEl = document.getElementById('implTextarea');
+      const reqCount = document.getElementById('reqCharCount');
+      const implCount = document.getElementById('implCharCount');
+      const reqLines = document.getElementById('reqLineNumbers');
+      const implLines = document.getElementById('implLineNumbers');
+      const errorBanner = document.getElementById('errorBanner');
+      const loadingOverlay = document.getElementById('loadingOverlay');
+      const generateBtn = document.getElementById('generateBtn');
+
+      function updateMeta(textarea, countEl, linesEl) {
+        const val = textarea.value;
+        countEl.textContent = `${val.length} chars`;
+        const count = Math.max(3, val.split('\n').length);
+        linesEl.innerHTML = Array.from({ length: count }, (_, i) => String(i + 1).padStart(2, '0')).join('<br>');
+        if (reqEl.value.trim().length > 0) errorBanner.hidden = true;
+      }
+
+      reqEl.addEventListener('input', () => updateMeta(reqEl, reqCount, reqLines));
+      implEl.addEventListener('input', () => updateMeta(implEl, implCount, implLines));
+      document.getElementById('clearReqBtn').addEventListener('click', () => { reqEl.value = ''; updateMeta(reqEl, reqCount, reqLines); });
+      document.getElementById('clearImplBtn').addEventListener('click', () => { implEl.value = ''; updateMeta(implEl, implCount, implLines); });
+
+      const TILE_BASE = "preset-tile group text-left p-4 rounded-md bg-surface-container-low/90 backdrop-blur-md border border-outline-variant hover:border-primary/60 hover:-translate-y-0.5 transition-all duration-state-change flex items-start gap-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
+      const TILE_ACTIVE = "preset-tile group text-left p-4 rounded-md bg-primary-container/25 backdrop-blur-md border border-primary -translate-y-0.5 transition-all duration-state-change flex items-start gap-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
+
+      function applyPreset(key) {
+        const p = PRESETS[key];
+        if (!p) return;
+        document.querySelectorAll('.preset-tile').forEach((tile) => {
+          tile.className = tile.dataset.preset === key ? TILE_ACTIVE : TILE_BASE;
+        });
+        reqEl.value = p.req;
+        implEl.value = p.impl;
+        updateMeta(reqEl, reqCount, reqLines);
+        updateMeta(implEl, implCount, implLines);
+      }
+
+      document.querySelectorAll('.preset-tile').forEach((btn) => {
+        btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
+      });
+
+      document.getElementById('loadPresetErrBtn').addEventListener('click', () => applyPreset('can'));
+
+      generateBtn.addEventListener('click', () => {
+        if (reqEl.value.trim().length === 0) {
+          errorBanner.hidden = false;
+          reqEl.focus();
+          return;
+        }
+        try {
+          sessionStorage.setItem('synapse_req', reqEl.value.trim());
+          sessionStorage.setItem('synapse_impl', implEl.value.trim());
+        } catch (e) {}
+
+        loadingOverlay.hidden = false;
+        const steps = document.querySelectorAll('.load-step');
+        let idx = 0;
+        function tick() {
+          if (idx > 0) {
+            const prev = steps[idx - 1];
+            prev.classList.remove('stage-running');
+            prev.querySelector('.step-dot').className = 'step-dot w-2.5 h-2.5 rounded-full bg-pass';
+          }
+          if (idx < steps.length) {
+            const cur = steps[idx];
+            cur.classList.add('stage-running');
+            cur.querySelector('.step-dot').className = 'step-dot w-2.5 h-2.5 rounded-full bg-primary';
+            cur.querySelector('span:first-child').classList.replace('text-on-surface-variant', 'text-on-surface');
+            idx++;
+            setTimeout(tick, 420);
+          } else {
+            window.location.href = '../results/VerificationResults.html';
+          }
+        }
+        tick();
+      });
+    })();
+
+    (function () {
+      const canvas = document.getElementById('neuralCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      let w = 0, h = 0;
+      const pointer = { x: -9999, y: -9999 };
+      const nodes = [];
+      const pulses = [];
+      const NODE_COUNT = 38;
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = canvas.clientWidth || window.innerWidth;
+        h = canvas.clientHeight || window.innerHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function initNodes() {
+        nodes.length = 0;
+        for (let i = 0; i < NODE_COUNT; i++) {
+          const isViolet = i % 3 === 0;
+          nodes.push({
+            x: (Math.sin(i * 19.3) * 0.45 + 0.5) * w,
+            y: (Math.cos(i * 11.7) * 0.45 + 0.5) * h,
+            vx: ((i % 2 === 0 ? 1 : -1) * (0.10 + (i % 5) * 0.025)),
+            vy: ((i % 3 === 0 ? -1 : 1) * (0.09 + (i % 4) * 0.025)),
+            r: 1.6 + (i % 3) * 0.5,
+            color: isViolet ? '137, 120, 255' : '66, 221, 242'
+          });
+        }
+        pulses.length = 0;
+        for (let i = 0; i < 6; i++) {
+          pulses.push({ a: i * 5, b: (i * 5 + 3) % NODE_COUNT, t: (i * 0.16) % 1, speed: 0.0038 + (i % 3) * 0.0012 });
+        }
+      }
+
+      function drawFrame() {
+        ctx.clearRect(0, 0, w, h);
+
+        for (let i = 0; i < nodes.length; i++) {
+          const a = nodes[i];
+          if (!prefersReduced) {
+            a.x += a.vx;
+            a.y += a.vy;
+            if (a.x < 10 || a.x > w - 10) a.vx *= -1;
+            if (a.y < 10 || a.y > h - 10) a.vy *= -1;
+          }
+
+          const dxP = a.x - pointer.x;
+          const dyP = a.y - pointer.y;
+          const distP = Math.hypot(dxP, dyP);
+          const nearPointer = distP < 160 ? 1 - distP / 160 : 0;
+
+          for (let j = i + 1; j < nodes.length; j++) {
+            const b = nodes[j];
+            const dist = Math.hypot(a.x - b.x, a.y - b.y);
+            if (dist < 185) {
+              const alpha = (1 - dist / 185) * (0.14 + nearPointer * 0.22);
+              ctx.strokeStyle = `rgba(${a.color}, ${alpha.toFixed(3)})`;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.stroke();
+            }
+          }
+
+          ctx.fillStyle = `rgba(${a.color}, ${(0.40 + nearPointer * 0.45).toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(a.x, a.y, a.r + nearPointer * 1.4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        if (!prefersReduced) {
+          pulses.forEach((p) => {
+            p.t += p.speed;
+            if (p.t >= 1) p.t = 0;
+            const nA = nodes[p.a];
+            const nB = nodes[p.b];
+            const px = nA.x + (nB.x - nA.x) * p.t;
+            const py = nA.y + (nB.y - nA.y) * p.t;
+            ctx.fillStyle = 'rgba(183, 237, 255, 0.85)';
+            ctx.beginPath();
+            ctx.arc(px, py, 2.0, 0, Math.PI * 2);
+            ctx.fill();
+          });
+          requestAnimationFrame(drawFrame);
+        }
+      }
+
+      window.addEventListener('resize', () => { resize(); initNodes(); if (prefersReduced) drawFrame(); });
+      window.addEventListener('pointermove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        pointer.x = e.clientX - rect.left;
+        pointer.y = e.clientY - rect.top;
+      });
+
+      resize();
+      initNodes();
+      drawFrame();
+    })();
+  </script>
+
+
+</body></html>

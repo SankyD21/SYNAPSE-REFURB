@@ -1,0 +1,523 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SYNAPSE AI — Automotive Software Intelligence</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#080B12',
+        'surface-container-low': '#101722',
+        'surface-container': '#151F2C',
+        'surface-container-high': '#1D2A3B',
+        'on-surface': '#F5F7FA',
+        'on-surface-variant': '#9AA8B9',
+        'outline': '#2A3648',
+        'outline-variant': '#182231',
+        'primary': '#42DDF2',
+        'on-primary': '#080B12',
+        'primary-container': '#0D2B36',
+        'on-primary-container': '#B7EDFF',
+        'secondary': '#8978FF',
+        'on-secondary': '#080B12',
+        'secondary-container': '#1D1938',
+        'on-secondary-container': '#C8BFFF',
+        'highlight': '#B7EDFF',
+        'on-highlight': '#080B12',
+        'pass': '#42D6A0',
+        'on-pass': '#080B12',
+        'pass-container': '#0D2B24',
+        'on-pass-container': '#42D6A0',
+        'fail': '#FF667A',
+        'on-fail': '#080B12',
+        'fail-container': '#30141E',
+        'on-fail-container': '#FF667A',
+        'warning': '#F5B84B',
+        'on-warning': '#080B12',
+        'warning-container': '#2D2211',
+        'on-warning-container': '#F5B84B',
+        'neutral-container': '#161F2D',
+        'on-neutral-container': '#9AA8B9',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '48px',
+        'section-lg': '80px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['60px', { lineHeight: '66px', letterSpacing: '-1.5px', fontWeight: '600' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-1.1px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.72px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.52px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.36px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.18px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.48px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .neural-atmosphere {
+      background:
+        radial-gradient(ellipse 60% 55% at 64% 48%, rgba(137, 120, 255, 0.16) 0%, rgba(8, 11, 18, 0) 68%),
+        radial-gradient(ellipse 48% 50% at 38% 54%, rgba(66, 221, 242, 0.11) 0%, rgba(8, 11, 18, 0) 65%);
+    }
+    .neural-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(137, 120, 255, 0.09) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(66, 221, 242, 0.08) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+    @keyframes ecuCorePulse {
+      0%, 100% { opacity: 0.72; }
+      50% { opacity: 1; }
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes traceFlow {
+      0% { stroke-dashoffset: 160; }
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes enterUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .ecu-core-pulse { animation: ecuCorePulse 3.2s ease-in-out infinite; }
+    .ring-cw { transform-origin: center; animation: spinSlow 28s linear infinite; }
+    .ring-ccw { transform-origin: center; animation: spinReverse 38s linear infinite; }
+    .trace-animate { stroke-dasharray: 6 10; animation: traceFlow 3.2s linear infinite; }
+    .enter-1 { animation: enterUp 420ms cubic-bezier(0.2, 0, 0, 1) both; }
+    .enter-2 { animation: enterUp 480ms 90ms cubic-bezier(0.2, 0, 0, 1) both; }
+    .enter-3 { animation: enterUp 520ms 180ms cubic-bezier(0.2, 0, 0, 1) both; }
+    @media (prefers-reduced-motion: reduce) {
+      .ecu-core-pulse, .ring-cw, .ring-ccw, .trace-animate, .enter-1, .enter-2, .enter-3 { animation: none !important; opacity: 1 !important; transform: none !important; }
+      * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col antialiased selection:bg-primary/20 selection:text-primary" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Shared Floating Engineering Navigation -->
+  <header class="sticky top-0 z-40 w-full bg-surface/85 backdrop-blur-md">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 min-h-[76px] py-2.5 flex flex-wrap md:flex-nowrap items-center justify-between gap-3">
+      <!-- LEFT: Brand Identity -->
+      <div class="md:flex-1 flex items-center">
+        <a href="../home/HomeLanding.html" class="inline-flex items-center gap-3 shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+          <span class="w-9 h-9 rounded bg-surface-container-low border border-primary/35 shadow-[0_0_18px_-4px_rgba(66,221,242,0.45)] flex items-center justify-center shrink-0 transition-all duration-state-change group-hover:border-primary group-hover:shadow-[0_0_22px_-3px_rgba(66,221,242,0.6)]">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="6" y="6" width="12" height="12" rx="2" stroke="#42DDF2" stroke-width="1.6"></rect>
+              <rect x="9.5" y="9.5" width="5" height="5" rx="0.75" fill="#8978FF" class="ecu-core-pulse"></rect>
+              <path d="M9 2V6M15 2V6M9 18V22M15 18V22M2 9H6M2 15H6M18 9H22M18 15H22" stroke="#42DDF2" stroke-width="1.5" stroke-linecap="round"></path>
+            </svg>
+          </span>
+          <span class="flex flex-col gap-0.5">
+            <span class="font-headline text-title-md tracking-tight text-on-surface leading-none" data-design-text-token="title-md">SYNAPSE AI</span>
+            <span class="hidden sm:block font-mono text-mono-sm text-primary/90 tracking-widest uppercase leading-none" data-design-text-token="mono-sm">AUTOMOTIVE INTELLIGENCE</span>
+          </span>
+        </a>
+      </div>
+
+      <!-- CENTER: Contained Navigation Capsule -->
+      <nav aria-label="Primary" class="order-3 w-full md:order-2 md:w-auto flex justify-center">
+        <div class="inline-flex items-center gap-1 p-1 rounded-full bg-surface-container-low/90 border border-outline shadow-inner">
+          <a href="../home/HomeLanding.html" aria-current="page" class="px-4 py-1.5 rounded-full bg-primary-container/80 text-primary border border-primary/35 shadow-[0_0_14px_-4px_rgba(66,221,242,0.35)] font-label text-label-sm transition-all duration-state-change" data-design-text-token="label-sm">Home</a>
+          <a href="../generator/TestCaseGenerator.html" class="px-4 py-1.5 rounded-full border border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container/70 font-label text-label-sm transition-all duration-state-change" data-design-text-token="label-sm">Generator</a>
+          <a href="../results/VerificationResults.html" class="px-4 py-1.5 rounded-full border border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container/70 font-label text-label-sm transition-all duration-state-change" data-design-text-token="label-sm">Results</a>
+        </div>
+      </nav>
+
+      <!-- RIGHT: Primary Action -->
+      <div class="order-2 md:order-3 md:flex-1 flex justify-end">
+        <!-- COMPONENT: button-primary -->
+        <a href="../generator/TestCaseGenerator.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-gradient-to-r from-primary to-highlight text-on-primary font-label text-label-lg shrink-0 transition-all duration-state-change hover:opacity-95 hover:shadow-[0_0_20px_-4px_rgba(66,221,242,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="label-lg">Start Verification</span>
+          <span class="material-symbols-outlined text-[17px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+    <div class="h-px w-full bg-gradient-to-r from-transparent via-primary/45 to-transparent" aria-hidden="true"></div>
+  </header>
+
+  <main class="flex-1 relative overflow-hidden neural-atmosphere neural-grid-bg flex flex-col">
+    <!-- Interactive Neural Canvas Backdrop -->
+    <canvas id="neuralCanvas" aria-hidden="true" class="absolute inset-0 w-full h-full pointer-events-none opacity-90"></canvas>
+
+    <!-- Main Single-Screen Cybernetic Composition -->
+    <section aria-label="Synapse Neural Network" class="relative z-10 max-w-[1440px] w-full flex-1 mx-auto px-4 sm:px-6 lg:px-10 pt-5 pb-5 lg:pt-7 lg:pb-6 flex flex-col justify-between gap-6">
+      <!-- Top Technical Interface Labels -->
+      <div class="enter-1 flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-outline-variant/80 font-mono text-mono-sm">
+        <div class="flex flex-wrap items-center gap-3 text-on-surface-variant">
+          <span class="text-primary tracking-widest uppercase" data-design-text-token="mono-sm">NEURAL INTELLIGENCE / 001</span>
+          <span class="text-outline">/</span>
+          <span class="tracking-widest uppercase" data-design-text-token="mono-sm">AUTOMOTIVE SOFTWARE SYSTEM</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 text-on-surface-variant">
+          <span class="tracking-widest uppercase" data-design-text-token="mono-sm">SPECIFICATION PROCESSING</span>
+          <span class="text-outline">/</span>
+          <span class="text-secondary tracking-widest uppercase" data-design-text-token="mono-sm">VERIFICATION NETWORK</span>
+        </div>
+      </div>
+
+      <!-- Asymmetric Composition: Headline & Entry + Central Neural Core -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center my-auto">
+        <!-- LEFT: Oversized Headline + Supporting Copy + Primary CTA -->
+        <div class="lg:col-span-5 flex flex-col items-start gap-5 enter-2">
+          <div class="inline-flex items-center gap-2.5 font-mono text-mono-sm text-secondary uppercase tracking-widest" data-design-text-token="mono-sm">
+            <span class="w-2 h-2 rounded-full bg-secondary ecu-core-pulse" aria-hidden="true"></span>
+            <span>SYNAPSE // CYBERNETIC CORE</span>
+          </div>
+
+          <h1 class="font-display text-display-xl-mobile md:text-display-xl text-on-surface uppercase tracking-tight" data-design-text-token="display-xl">
+            THINK BEYOND<br>
+            <span class="bg-gradient-to-r from-secondary via-primary to-highlight bg-clip-text text-transparent">THE SPECIFICATION.</span>
+          </h1>
+
+          <p class="font-body text-body-lg text-on-surface-variant max-w-md" data-design-text-token="body-lg">
+            Transform ECU requirements into intelligent, structured and verifiable automotive software test scenarios.
+          </p>
+
+          <!-- Primary CTA -->
+          <div class="pt-2">
+            <a id="enterNetworkBtn" href="../generator/TestCaseGenerator.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="group relative inline-flex items-center justify-center gap-3 px-7 py-4 rounded bg-gradient-to-r from-secondary via-primary to-highlight text-on-primary font-label text-label-lg shrink-0 shadow-[0_0_32px_-6px_rgba(66,221,242,0.55)] transition-all duration-state-change hover:shadow-[0_0_44px_-4px_rgba(137,120,255,0.7)] hover:scale-[1.01] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span data-design-text-token="label-lg">ENTER THE SYNAPSE NETWORK</span>
+              <span class="material-symbols-outlined text-[18px] transition-transform duration-state-change group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- RIGHT: CENTRAL VISUAL — THE SYNAPSE NEURAL CORE -->
+        <div id="neuralCoreZone" class="lg:col-span-7 relative enter-3">
+          <div class="relative rounded-md bg-surface-container-low/65 backdrop-blur-sm border border-outline/80 p-4 sm:p-5 overflow-hidden">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-outline-variant/70 font-mono text-mono-sm">
+              <span class="text-primary uppercase tracking-wider" data-design-text-token="mono-sm">SYNAPSE NEURAL CORE // TOPOLOGY</span>
+              <span class="text-on-surface-variant uppercase" data-design-text-token="mono-sm">ILLUSTRATIVE ARCHITECTURE</span>
+            </div>
+
+            <!-- Interactive SVG Neural Core + Connected 3-Stage Workflow -->
+            <svg id="neuralCoreSvg" viewBox="0 0 760 400" fill="none" class="w-full h-auto" role="img" aria-label="Synapse Neural Core connecting Specification Input, AI Test Generation, and Implementation Verification">
+              <defs>
+                <radialGradient id="neuralCoreGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#8978FF" stop-opacity="0.38"></stop>
+                  <stop offset="55%" stop-color="#42DDF2" stop-opacity="0.14"></stop>
+                  <stop offset="100%" stop-color="#080B12" stop-opacity="0"></stop>
+                </radialGradient>
+                <linearGradient id="pathCyanViolet" x1="160" y1="200" x2="380" y2="200" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#42DDF2"></stop>
+                  <stop offset="100%" stop-color="#8978FF"></stop>
+                </linearGradient>
+                <linearGradient id="pathVioletPass" x1="380" y1="200" x2="600" y2="200" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#8978FF"></stop>
+                  <stop offset="100%" stop-color="#42D6A0"></stop>
+                </linearGradient>
+              </defs>
+
+              <!-- Ambient Neural Core Aura -->
+              <circle cx="380" cy="200" r="180" fill="url(#neuralCoreGlow)"></circle>
+
+              <!-- Outer Neural Mesh Rings & Concentric Energy Structures -->
+              <g class="ring-cw" style="transform-origin: 380px 200px;">
+                <circle cx="380" cy="200" r="154" stroke="#2A3648" stroke-width="1" stroke-dasharray="4 8"></circle>
+                <circle cx="380" cy="46" r="3.5" fill="#42DDF2"></circle>
+                <circle cx="534" cy="200" r="3.5" fill="#8978FF"></circle>
+                <circle cx="380" cy="354" r="3.5" fill="#42D6A0"></circle>
+                <circle cx="226" cy="200" r="3.5" fill="#B7EDFF"></circle>
+              </g>
+              <g class="ring-ccw" style="transform-origin: 380px 200px;">
+                <circle cx="380" cy="200" r="118" stroke="#8978FF" stroke-width="1" stroke-opacity="0.45" stroke-dasharray="12 6"></circle>
+                <circle cx="297" cy="117" r="3" fill="#8978FF"></circle>
+                <circle cx="463" cy="283" r="3" fill="#42DDF2"></circle>
+              </g>
+
+              <!-- Interconnected Neural Pathways (Stage 01 -> Core 02 -> Stage 03) -->
+              <path d="M180 120 C245 120, 265 175, 310 190" stroke="#42DDF2" stroke-width="1.25" stroke-opacity="0.4"></path>
+              <path d="M180 120 C245 120, 265 175, 310 190" stroke="#42DDF2" stroke-width="2" class="trace-animate"></path>
+
+              <path d="M180 280 C245 280, 265 225, 310 210" stroke="#42DDF2" stroke-width="1.25" stroke-opacity="0.4"></path>
+              <path d="M180 280 C245 280, 265 225, 310 210" stroke="#8978FF" stroke-width="2" class="trace-animate"></path>
+
+              <path d="M450 190 C495 175, 515 120, 580 120" stroke="#42D6A0" stroke-width="1.25" stroke-opacity="0.45"></path>
+              <path d="M450 190 C495 175, 515 120, 580 120" stroke="#42D6A0" stroke-width="2" class="trace-animate"></path>
+
+              <path d="M450 210 C495 225, 515 280, 580 280" stroke="#8978FF" stroke-width="1.25" stroke-opacity="0.45"></path>
+              <path d="M450 210 C495 225, 515 280, 580 280" stroke="#42D6A0" stroke-width="2" class="trace-animate"></path>
+
+              <!-- Direct Horizontal Backbone -->
+              <line x1="180" y1="200" x2="310" y2="200" stroke="url(#pathCyanViolet)" stroke-width="1.5" stroke-opacity="0.65"></line>
+              <line x1="450" y1="200" x2="580" y2="200" stroke="url(#pathVioletPass)" stroke-width="1.5" stroke-opacity="0.65"></line>
+
+              <!-- Central Holographic Neural Core (02 — AI TEST GENERATION) -->
+              <g class="neural-stage cursor-pointer" data-stage="2">
+                <circle cx="380" cy="200" r="72" fill="#101722" stroke="#8978FF" stroke-width="1.75"></circle>
+                <circle cx="380" cy="200" r="56" fill="#080B12" stroke="#42DDF2" stroke-width="1" stroke-opacity="0.6"></circle>
+                <polygon points="380,156 418,178 418,222 380,244 342,222 342,178" fill="#1D1938" stroke="#8978FF" stroke-width="1.25" class="ecu-core-pulse"></polygon>
+                <circle cx="380" cy="200" r="11" fill="#42DDF2" class="ecu-core-pulse"></circle>
+                <text x="380" y="138" text-anchor="middle" fill="#C8BFFF" font-family="Source Code Pro, monospace" font-size="10" font-weight="600">02 // AI TEST GENERATION</text>
+                <text x="380" y="290" text-anchor="middle" fill="#9AA8B9" font-family="Source Code Pro, monospace" font-size="9">FUNCTIONAL • BOUNDARY • FAILURE • TIMING</text>
+              </g>
+
+              <!-- Stage 01 Node: SPECIFICATION INPUT -->
+              <g class="neural-stage cursor-pointer" data-stage="1">
+                <rect x="20" y="96" width="160" height="208" rx="4" fill="#101722" fill-opacity="0.92" stroke="#2A3648"></rect>
+                <line x1="20" y1="96" x2="180" y2="96" stroke="#42DDF2" stroke-width="2"></line>
+                <circle cx="180" cy="120" r="4" fill="#42DDF2"></circle>
+                <circle cx="180" cy="200" r="4" fill="#42DDF2"></circle>
+                <circle cx="180" cy="280" r="4" fill="#42DDF2"></circle>
+                <text x="34" y="122" fill="#42DDF2" font-family="Source Code Pro, monospace" font-size="10" font-weight="600">01 // INPUT</text>
+                <text x="34" y="144" fill="#F5F7FA" font-family="Inter, sans-serif" font-size="12" font-weight="600">Specification Input</text>
+                <text x="34" y="166" fill="#9AA8B9" font-family="Inter, sans-serif" font-size="10">ECU requirements enter</text>
+                <text x="34" y="180" fill="#9AA8B9" font-family="Inter, sans-serif" font-size="10">the neural pipeline.</text>
+                <!-- Mini ECU Signal Waveform -->
+                <rect x="34" y="202" width="132" height="44" rx="3" fill="#080B12" stroke="#182231"></rect>
+                <path d="M42 232 H62 V214 H84 V232 H108 V214 H130 V232 H158" stroke="#42DDF2" stroke-width="1.5" class="trace-animate"></path>
+                <text x="34" y="274" fill="#9AA8B9" font-family="Source Code Pro, monospace" font-size="9">SPEC.ECU • CAN 0x3A2</text>
+              </g>
+
+              <!-- Stage 03 Node: IMPLEMENTATION VERIFICATION -->
+              <g class="neural-stage cursor-pointer" data-stage="3">
+                <rect x="580" y="96" width="160" height="208" rx="4" fill="#101722" fill-opacity="0.92" stroke="#2A3648"></rect>
+                <line x1="580" y1="96" x2="740" y2="96" stroke="#42D6A0" stroke-width="2"></line>
+                <circle cx="580" cy="120" r="4" fill="#42D6A0"></circle>
+                <circle cx="580" cy="200" r="4" fill="#42D6A0"></circle>
+                <circle cx="580" cy="280" r="4" fill="#42D6A0"></circle>
+                <text x="594" y="122" fill="#42D6A0" font-family="Source Code Pro, monospace" font-size="10" font-weight="600">03 // VERIFY</text>
+                <text x="594" y="144" fill="#F5F7FA" font-family="Inter, sans-serif" font-size="12" font-weight="600">Implementation Check</text>
+                <text x="594" y="166" fill="#9AA8B9" font-family="Inter, sans-serif" font-size="10">Compare test cases</text>
+                <text x="594" y="180" fill="#9AA8B9" font-family="Inter, sans-serif" font-size="10">against behavior.</text>
+                <rect x="594" y="202" width="132" height="22" rx="3" fill="#0D2B24"></rect>
+                <text x="602" y="217" fill="#42D6A0" font-family="Source Code Pro, monospace" font-size="10">PASS // VERIFIED</text>
+                <rect x="594" y="230" width="132" height="22" rx="3" fill="#30141E"></rect>
+                <text x="602" y="245" fill="#FF667A" font-family="Source Code Pro, monospace" font-size="10">FAIL // MISMATCH</text>
+                <text x="594" y="274" fill="#9AA8B9" font-family="Source Code Pro, monospace" font-size="9">TRACEABILITY READY</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Process Indicator: UNDERSTAND -> GENERATE -> VERIFY -->
+      <section aria-label="Verification Pipeline" class="pt-4 border-t border-outline-variant/80">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-0 items-start">
+          <!-- UNDERSTAND -->
+          <div class="pipeline-step group flex flex-col gap-1 md:pr-8 transition-colors">
+            <div class="flex items-center gap-3">
+              <span class="w-2 h-2 rounded-full bg-primary ecu-core-pulse" aria-hidden="true"></span>
+              <span class="font-mono text-mono-sm text-primary uppercase tracking-wider" data-design-text-token="mono-sm">01 // UNDERSTAND</span>
+              <div class="hidden md:block flex-1 h-px bg-gradient-to-r from-primary/60 to-secondary/50" aria-hidden="true"></div>
+            </div>
+            <h2 class="font-title text-title-md text-on-surface group-hover:text-primary transition-colors" data-design-text-token="title-md">Specification Input</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              ECU software requirements enter the system.
+            </p>
+          </div>
+
+          <!-- GENERATE -->
+          <div class="pipeline-step group flex flex-col gap-1 md:px-4 transition-colors">
+            <div class="flex items-center gap-3">
+              <span class="w-2 h-2 rounded-full bg-secondary ecu-core-pulse" aria-hidden="true"></span>
+              <span class="font-mono text-mono-sm text-secondary uppercase tracking-wider" data-design-text-token="mono-sm">02 // GENERATE</span>
+              <div class="hidden md:block flex-1 h-px bg-gradient-to-r from-secondary/60 to-pass/50" aria-hidden="true"></div>
+            </div>
+            <h2 class="font-title text-title-md text-on-surface group-hover:text-secondary transition-colors" data-design-text-token="title-md">AI Test Generation</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              The intelligence engine analyzes requirements and generates structured test scenarios.
+            </p>
+          </div>
+
+          <!-- VERIFY -->
+          <div class="pipeline-step group flex flex-col gap-1 md:pl-8 transition-colors">
+            <div class="flex items-center gap-3">
+              <span class="w-2 h-2 rounded-full bg-pass ecu-core-pulse" aria-hidden="true"></span>
+              <span class="font-mono text-mono-sm text-pass uppercase tracking-wider" data-design-text-token="mono-sm">03 // VERIFY</span>
+              <div class="hidden md:block flex-1 h-px bg-gradient-to-r from-pass/50 to-transparent" aria-hidden="true"></div>
+            </div>
+            <h2 class="font-title text-title-md text-on-surface group-hover:text-pass transition-colors" data-design-text-token="title-md">Implementation Verification</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              Generated test cases are compared against supplied implementation behavior.
+            </p>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="relative z-10 border-t border-outline-variant bg-surface-container-low">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="font-headline text-title-md text-on-surface shrink-0" data-design-text-token="title-md">SYNAPSE AI</span>
+        <span class="text-outline">/</span>
+        <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Embedded Automotive Software Verification</span>
+      </div>
+      <div class="flex items-center gap-6">
+        <a href="../home/HomeLanding.html" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface transition-colors" data-design-text-token="label-sm">Home</a>
+        <a href="../generator/TestCaseGenerator.html" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface transition-colors" data-design-text-token="label-sm">Generator</a>
+        <a href="../results/VerificationResults.html" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface transition-colors" data-design-text-token="label-sm">Verification Results</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('neuralCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      let w = 0, h = 0;
+      const pointer = { x: -9999, y: -9999 };
+      const nodes = [];
+      const pulses = [];
+      const NODE_COUNT = 44;
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = canvas.clientWidth || window.innerWidth;
+        h = canvas.clientHeight || window.innerHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function initNodes() {
+        nodes.length = 0;
+        for (let i = 0; i < NODE_COUNT; i++) {
+          const isViolet = i % 3 === 0;
+          nodes.push({
+            x: (Math.sin(i * 19.3) * 0.45 + 0.5) * w,
+            y: (Math.cos(i * 11.7) * 0.45 + 0.5) * h,
+            vx: ((i % 2 === 0 ? 1 : -1) * (0.12 + (i % 5) * 0.03)),
+            vy: ((i % 3 === 0 ? -1 : 1) * (0.10 + (i % 4) * 0.03)),
+            r: 1.8 + (i % 3) * 0.6,
+            color: isViolet ? '137, 120, 255' : '66, 221, 242'
+          });
+        }
+        pulses.length = 0;
+        for (let i = 0; i < 8; i++) {
+          pulses.push({ a: i * 4, b: (i * 4 + 3) % NODE_COUNT, t: (i * 0.13) % 1, speed: 0.004 + (i % 3) * 0.0015 });
+        }
+      }
+
+      function drawFrame() {
+        ctx.clearRect(0, 0, w, h);
+
+        for (let i = 0; i < nodes.length; i++) {
+          const a = nodes[i];
+          if (!prefersReduced) {
+            a.x += a.vx;
+            a.y += a.vy;
+            if (a.x < 10 || a.x > w - 10) a.vx *= -1;
+            if (a.y < 10 || a.y > h - 10) a.vy *= -1;
+          }
+
+          const dxP = a.x - pointer.x;
+          const dyP = a.y - pointer.y;
+          const distP = Math.hypot(dxP, dyP);
+          const nearPointer = distP < 160 ? 1 - distP / 160 : 0;
+
+          for (let j = i + 1; j < nodes.length; j++) {
+            const b = nodes[j];
+            const dist = Math.hypot(a.x - b.x, a.y - b.y);
+            if (dist < 190) {
+              const alpha = (1 - dist / 190) * (0.16 + nearPointer * 0.25);
+              ctx.strokeStyle = `rgba(${a.color}, ${alpha.toFixed(3)})`;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.stroke();
+            }
+          }
+
+          ctx.fillStyle = `rgba(${a.color}, ${(0.45 + nearPointer * 0.5).toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(a.x, a.y, a.r + nearPointer * 1.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        if (!prefersReduced) {
+          pulses.forEach((p) => {
+            p.t += p.speed;
+            if (p.t >= 1) p.t = 0;
+            const nA = nodes[p.a];
+            const nB = nodes[p.b];
+            const px = nA.x + (nB.x - nA.x) * p.t;
+            const py = nA.y + (nB.y - nA.y) * p.t;
+            ctx.fillStyle = 'rgba(183, 237, 255, 0.85)';
+            ctx.beginPath();
+            ctx.arc(px, py, 2.1, 0, Math.PI * 2);
+            ctx.fill();
+          });
+          requestAnimationFrame(drawFrame);
+        }
+      }
+
+      window.addEventListener('resize', () => { resize(); initNodes(); if (prefersReduced) drawFrame(); });
+      window.addEventListener('pointermove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        pointer.x = e.clientX - rect.left;
+        pointer.y = e.clientY - rect.top;
+      });
+
+      resize();
+      initNodes();
+      drawFrame();
+    })();
+  </script>
+
+
+</body></html>

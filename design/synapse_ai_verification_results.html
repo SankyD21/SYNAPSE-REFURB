@@ -1,0 +1,724 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verification Results — SYNAPSE AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#080B12',
+        'surface-container-low': '#101722',
+        'surface-container': '#151F2C',
+        'surface-container-high': '#1D2A3B',
+        'on-surface': '#F5F7FA',
+        'on-surface-variant': '#9AA8B9',
+        'outline': '#2A3648',
+        'outline-variant': '#182231',
+        'primary': '#42DDF2',
+        'on-primary': '#080B12',
+        'primary-container': '#0D2B36',
+        'on-primary-container': '#B7EDFF',
+        'secondary': '#8978FF',
+        'on-secondary': '#080B12',
+        'secondary-container': '#1D1938',
+        'on-secondary-container': '#C8BFFF',
+        'highlight': '#B7EDFF',
+        'on-highlight': '#080B12',
+        'pass': '#42D6A0',
+        'on-pass': '#080B12',
+        'pass-container': '#0D2B24',
+        'on-pass-container': '#42D6A0',
+        'fail': '#FF667A',
+        'on-fail': '#080B12',
+        'fail-container': '#30141E',
+        'on-fail-container': '#FF667A',
+        'warning': '#F5B84B',
+        'on-warning': '#080B12',
+        'warning-container': '#2D2211',
+        'on-warning-container': '#F5B84B',
+        'neutral-container': '#161F2D',
+        'on-neutral-container': '#9AA8B9',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '48px',
+        'section-lg': '80px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['60px', { lineHeight: '66px', letterSpacing: '-1.5px', fontWeight: '600' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-1.1px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.72px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.52px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.36px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.18px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.48px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .status-atmosphere-fail {
+      background: radial-gradient(ellipse 55% 85% at 10% 50%, rgba(255, 102, 122, 0.10) 0%, rgba(8, 11, 18, 0) 70%);
+    }
+    .status-atmosphere-pass {
+      background: radial-gradient(ellipse 55% 85% at 10% 50%, rgba(66, 214, 160, 0.10) 0%, rgba(8, 11, 18, 0) 70%);
+    }
+    .status-atmosphere-neutral {
+      background: radial-gradient(ellipse 55% 85% at 10% 50%, rgba(154, 168, 185, 0.08) 0%, rgba(8, 11, 18, 0) 70%);
+    }
+    @keyframes ecuCorePulse {
+      0%, 100% { opacity: 0.75; }
+      50% { opacity: 1; }
+    }
+    .ecu-core-pulse { animation: ecuCorePulse 3.2s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .ecu-core-pulse { animation: none; }
+      * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col antialiased selection:bg-primary/20 selection:text-primary" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Shared Floating Engineering Navigation -->
+  <header class="sticky top-0 z-40 w-full bg-surface/85 backdrop-blur-md">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 min-h-[76px] py-2.5 flex flex-wrap md:flex-nowrap items-center justify-between gap-3">
+      <!-- LEFT: Brand Identity -->
+      <div class="md:flex-1 flex items-center">
+        <a href="../home/HomeLanding.html" class="inline-flex items-center gap-3 shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+          <span class="w-9 h-9 rounded bg-surface-container-low border border-primary/35 shadow-[0_0_18px_-4px_rgba(66,221,242,0.45)] flex items-center justify-center shrink-0 transition-all duration-state-change group-hover:border-primary group-hover:shadow-[0_0_22px_-3px_rgba(66,221,242,0.6)]">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="6" y="6" width="12" height="12" rx="2" stroke="#42DDF2" stroke-width="1.6"></rect>
+              <rect x="9.5" y="9.5" width="5" height="5" rx="0.75" fill="#8978FF" class="ecu-core-pulse"></rect>
+              <path d="M9 2V6M15 2V6M9 18V22M15 18V22M2 9H6M2 15H6M18 9H22M18 15H22" stroke="#42DDF2" stroke-width="1.5" stroke-linecap="round"></path>
+            </svg>
+          </span>
+          <span class="flex flex-col gap-0.5">
+            <span class="font-headline text-title-md tracking-tight text-on-surface leading-none" data-design-text-token="title-md">SYNAPSE AI</span>
+            <span class="hidden sm:block font-mono text-mono-sm text-primary/90 tracking-widest uppercase leading-none" data-design-text-token="mono-sm">AUTOMOTIVE INTELLIGENCE</span>
+          </span>
+        </a>
+      </div>
+
+      <!-- CENTER: Contained Navigation Capsule -->
+      <nav aria-label="Primary" class="order-3 w-full md:order-2 md:w-auto flex justify-center">
+        <div class="inline-flex items-center gap-1 p-1 rounded-full bg-surface-container-low/90 border border-outline shadow-inner">
+          <a href="../home/HomeLanding.html" class="px-4 py-1.5 rounded-full border border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container/70 font-label text-label-sm transition-all duration-state-change" data-design-text-token="label-sm">Home</a>
+          <a href="../generator/TestCaseGenerator.html" class="px-4 py-1.5 rounded-full border border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container/70 font-label text-label-sm transition-all duration-state-change" data-design-text-token="label-sm">Generator</a>
+          <a href="../results/VerificationResults.html" aria-current="page" class="px-4 py-1.5 rounded-full bg-primary-container/80 text-primary border border-primary/35 shadow-[0_0_14px_-4px_rgba(66,221,242,0.35)] font-label text-label-sm transition-all duration-state-change" data-design-text-token="label-sm">Results</a>
+        </div>
+      </nav>
+
+      <!-- RIGHT: Primary Action -->
+      <div class="order-2 md:order-3 md:flex-1 flex justify-end">
+        <!-- COMPONENT: button-primary -->
+        <a href="../generator/TestCaseGenerator.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-gradient-to-r from-primary to-highlight text-on-primary font-label text-label-lg shrink-0 transition-all duration-state-change hover:opacity-95 hover:shadow-[0_0_20px_-4px_rgba(66,221,242,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="label-lg">Start Verification</span>
+          <span class="material-symbols-outlined text-[17px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+    <div class="h-px w-full bg-gradient-to-r from-transparent via-primary/45 to-transparent" aria-hidden="true"></div>
+  </header>
+
+  <main class="flex-1">
+    <!-- 1. COMPACT REPORT HEADER -->
+    <section class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-6 border-b border-outline-variant">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="font-mono text-mono-sm text-primary uppercase tracking-wider" data-design-text-token="mono-sm">ECU-CAN-0x3A2</span>
+            <span class="text-outline">/</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant uppercase tracking-wider" data-design-text-token="mono-sm">REQ-HB-500MS</span>
+          </div>
+          <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+            Verification Report
+          </h1>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <a href="../generator/TestCaseGenerator.html" class="inline-flex items-center gap-2 px-4 py-2 rounded text-on-surface-variant hover:text-on-surface border border-outline hover:border-primary font-label text-label-lg transition-colors" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span>Back to Generator</span>
+          </a>
+
+          <button id="exportCsvTopBtn" type="button" class="export-csv-trigger inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-gradient-to-r from-primary to-highlight text-on-primary font-label text-label-lg shrink-0 transition-opacity duration-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+            <span data-design-text-token="label-lg">Export CSV</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. COMPACT VERDICT OVERVIEW (Balanced Two-Column Section) -->
+    <section id="statusCenterpiece" aria-label="Overall Verification Status" class="w-full status-atmosphere-fail border-b border-outline-variant">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- LEFT: Overall Verdict -->
+        <div class="lg:col-span-6 flex flex-col gap-2">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <span class="font-mono text-mono-sm text-on-surface-variant uppercase tracking-wider" data-design-text-token="mono-sm">
+              OVERALL VERDICT
+            </span>
+            <div class="flex items-center gap-3 font-mono text-mono-sm">
+              <span class="text-on-surface-variant uppercase">STATE:</span>
+              <button type="button" data-mode="FAIL" class="mode-btn text-primary underline underline-offset-4">FAIL</button>
+              <button type="button" data-mode="PASS" class="mode-btn text-on-surface-variant hover:text-on-surface">PASS</button>
+              <button type="button" data-mode="TEST PLAN ONLY" class="mode-btn text-on-surface-variant hover:text-on-surface">TEST PLAN ONLY</button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 mt-1">
+            <span id="statusDot" class="w-3.5 h-3.5 rounded-full bg-fail shrink-0" aria-hidden="true"></span>
+            <span id="statusHeadline" class="font-display text-display-lg-mobile md:text-display-lg text-fail" data-design-text-token="display-lg">
+              FAIL
+            </span>
+            <span id="statusCountSummary" class="font-body text-title-md text-on-surface" data-design-text-token="title-md">
+              2 test cases failed
+            </span>
+          </div>
+
+          <p id="statusMessage" class="font-body text-body-md text-on-surface-variant max-w-xl" data-design-text-token="body-md">
+            Implementation deviates from timing and jitter compensation requirements in 2 of 6 evaluated scenarios.
+          </p>
+        </div>
+
+        <!-- RIGHT: Compact Segmented Horizontal Distribution Bar -->
+        <div class="lg:col-span-6 flex flex-col gap-3 lg:pl-8 lg:border-l lg:border-outline-variant">
+          <div class="flex items-center justify-between font-mono text-mono-sm text-on-surface-variant tabular-nums">
+            <span class="uppercase tracking-wider">TEST DISTRIBUTION</span>
+            <span id="heroBarTotal">6 Total Scenarios</span>
+          </div>
+
+          <div class="w-full h-3 rounded-full bg-surface-container overflow-hidden flex">
+            <div id="heroBarPass" class="h-full bg-pass transition-all duration-surface-enter" style="width: 67%;"></div>
+            <div id="heroBarFail" class="h-full bg-fail transition-all duration-surface-enter" style="width: 33%;"></div>
+            <div id="heroBarNotEval" class="h-full bg-on-surface-variant/40 transition-all duration-surface-enter" style="width: 0%;"></div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-6 font-mono text-mono-sm tabular-nums">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-pass"></span>
+              <span class="text-on-surface-variant">Passed: <strong id="distPassText" class="text-pass">67% (4)</strong></span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-fail"></span>
+              <span class="text-on-surface-variant">Failed: <strong id="distFailText" class="text-fail">33% (2)</strong></span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-on-surface-variant"></span>
+              <span class="text-on-surface-variant">Not Evaluated: <strong id="distNotEvalText" class="text-on-surface-variant">0% (0)</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. COMPACT HORIZONTAL METRIC STRIP -->
+    <section aria-label="Verification Metrics" class="w-full bg-surface-container-low border-b border-outline-variant">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-5 grid grid-cols-2 sm:grid-cols-4 gap-6">
+        <div class="flex items-center justify-between sm:justify-start sm:gap-4 border-l-2 border-outline pl-4">
+          <span class="font-mono text-mono-sm text-on-surface-variant uppercase" data-design-text-token="mono-sm">Total Test Cases</span>
+          <span id="metricTotal" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">6</span>
+        </div>
+
+        <div class="flex items-center justify-between sm:justify-start sm:gap-4 border-l-2 border-pass pl-4">
+          <span class="font-mono text-mono-sm text-pass uppercase" data-design-text-token="mono-sm">Passed</span>
+          <span id="metricPassed" class="font-headline text-headline-lg-mobile md:text-headline-lg text-pass tabular-nums" data-design-text-token="headline-lg">4</span>
+        </div>
+
+        <div class="flex items-center justify-between sm:justify-start sm:gap-4 border-l-2 border-fail pl-4">
+          <span class="font-mono text-mono-sm text-fail uppercase" data-design-text-token="mono-sm">Failed</span>
+          <span id="metricFailed" class="font-headline text-headline-lg-mobile md:text-headline-lg text-fail tabular-nums" data-design-text-token="headline-lg">2</span>
+        </div>
+
+        <div class="flex items-center justify-between sm:justify-start sm:gap-4 border-l-2 border-on-surface-variant/50 pl-4">
+          <span class="font-mono text-mono-sm text-on-surface-variant uppercase" data-design-text-token="mono-sm">Not Evaluated</span>
+          <span id="metricNotEval" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface-variant tabular-nums" data-design-text-token="headline-lg">0</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 & 5. TEST CASE EXPLORER (Hybrid Table + Side Inspector Layout) -->
+    <section aria-label="Test Case Explorer" class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-8 flex flex-col gap-6">
+      <!-- Explorer Header & Compact Filtering Toolbar -->
+      <div class="flex flex-col gap-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+              Test Case Explorer
+            </h2>
+            <p class="font-body text-body-md text-on-surface-variant mt-1" data-design-text-token="body-md">
+              Inspect generated scenarios, expected outcomes and implementation reasoning.
+            </p>
+          </div>
+          <span id="visibleCountLabel" class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
+            Showing 6 of 6 scenarios
+          </span>
+        </div>
+
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 py-3 border-y border-outline-variant">
+          <!-- Verdict Filters -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="font-mono text-mono-sm text-on-surface-variant uppercase mr-2">VERDICT:</span>
+            <button type="button" data-verdict="All" class="verdict-filter px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm transition-colors">All</button>
+            <button type="button" data-verdict="PASS" class="verdict-filter px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors">Passed</button>
+            <button type="button" data-verdict="FAIL" class="verdict-filter px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors">Failed</button>
+            <button type="button" data-verdict="Not Evaluated" class="verdict-filter px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors">Not Evaluated</button>
+          </div>
+
+          <!-- Category Filters -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="font-mono text-mono-sm text-on-surface-variant uppercase mr-2">CATEGORY:</span>
+            <button type="button" data-type="All" class="type-filter px-3 py-1 rounded-sm bg-surface-container text-on-surface font-label text-label-sm transition-colors">All Types</button>
+            <button type="button" data-type="Functional" class="type-filter px-3 py-1 rounded-sm text-on-surface-variant hover:text-primary font-label text-label-sm transition-colors">Functional</button>
+            <button type="button" data-type="Boundary" class="type-filter px-3 py-1 rounded-sm text-on-surface-variant hover:text-warning font-label text-label-sm transition-colors">Boundary</button>
+            <button type="button" data-type="Failure" class="type-filter px-3 py-1 rounded-sm text-on-surface-variant hover:text-fail font-label text-label-sm transition-colors">Failure</button>
+            <button type="button" data-type="Timing" class="type-filter px-3 py-1 rounded-sm text-on-surface-variant hover:text-secondary font-label text-label-sm transition-colors">Timing</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hybrid 2-Column Split: Clean 4-Column Table + Side Inspector Panel -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- MAIN AREA: 4-Column Spacious Table -->
+        <div class="lg:col-span-7 w-full">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-variant text-on-surface-variant font-mono text-mono-sm uppercase">
+                <th scope="col" class="py-3 pr-3 pl-3 w-24">ID</th>
+                <th scope="col" class="py-3 px-3">Description</th>
+                <th scope="col" class="py-3 px-3 w-28 hidden sm:table-cell">Test Type</th>
+                <th scope="col" class="py-3 pl-3 pr-2 w-28 text-right">Verdict</th>
+              </tr>
+            </thead>
+            <tbody id="testCasesBody" class="divide-y divide-outline-variant/60">
+              <!-- Populated by script -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- SIDE INSPECTOR PANEL (Desktop) -->
+        <aside id="inspectorPanel" aria-label="Test Case Inspector" class="hidden lg:flex lg:col-span-5 flex-col gap-5 bg-surface-container-low border border-outline-variant rounded-md p-6 lg:sticky lg:top-20">
+          <!-- Populated by script -->
+        </aside>
+      </div>
+    </section>
+
+    <!-- 7. COMPACT FOOTER ACTIONS -->
+    <section class="border-t border-outline-variant bg-surface-container-low">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-3">
+          <button id="exportCsvBottomBtn" type="button" class="export-csv-trigger inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-gradient-to-r from-primary to-highlight text-on-primary font-label text-label-lg shrink-0 transition-opacity duration-state-change hover:opacity-90">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+            <span data-design-text-token="label-lg">Export CSV</span>
+          </button>
+
+          <a href="../generator/TestCaseGenerator.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded border border-outline text-on-surface hover:border-primary font-label text-label-lg transition-colors" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span>Back to Generator</span>
+          </a>
+        </div>
+
+        <a href="../generator/TestCaseGenerator.html" class="inline-flex items-center gap-2 py-1.5 text-primary hover:text-highlight font-label text-label-lg border-b border-primary/50 hover:border-primary transition-colors self-start sm:self-center" data-design-text-token="label-lg">
+          <span>Run Another Verification</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" hidden role="status" class="fixed bottom-6 right-6 z-50 bg-surface-container border border-primary/40 text-on-surface px-4 py-3 rounded-md flex items-center gap-3 shadow-xl">
+    <span class="material-symbols-outlined text-[18px] text-pass" aria-hidden="true">check_circle</span>
+    <span class="font-body text-body-md" data-design-text-token="body-md">Exported verification_report.csv</span>
+  </div>
+
+  <!-- Minimal Footer -->
+  <footer class="border-t border-outline-variant bg-surface">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="font-headline text-title-md text-on-surface shrink-0" data-design-text-token="title-md">SYNAPSE AI</span>
+        <span class="text-outline">/</span>
+        <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Embedded Automotive Software Verification</span>
+      </div>
+      <div class="flex items-center gap-6">
+        <a href="../home/HomeLanding.html" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface transition-colors" data-design-text-token="label-sm">Home</a>
+        <a href="../generator/TestCaseGenerator.html" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface transition-colors" data-design-text-token="label-sm">Generator</a>
+        <a href="../results/VerificationResults.html" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface transition-colors" data-design-text-token="label-sm">Verification Results</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const BASE_CASES = [
+        {
+          id: "TC-001",
+          description: "Verify cyclic CAN frame 0x3A2 transmission at 500kbps nominal bitrate",
+          type: "Functional",
+          input: "Ignition = RUN; CAN bus speed = 500kbps; Bus load < 40%",
+          expected: "CAN frame 0x3A2 transmitted continuously while ignition is RUN",
+          verdictFail: "PASS",
+          verdictPass: "PASS",
+          reasoningFail: "Implementation confirms frame 0x3A2 transmits continuously in RUN state and stops only when ignition transitions to OFF.",
+          reasoningPass: "Implementation confirms frame 0x3A2 transmits continuously in RUN state."
+        },
+        {
+          id: "TC-002",
+          description: "Validate heartbeat transmission period stays within 500ms ±50ms tolerance",
+          type: "Timing",
+          input: "Measure inter-frame delta across 100 consecutive 0x3A2 frames",
+          expected: "450ms <= Δt <= 550ms for all frames",
+          verdictFail: "FAIL",
+          verdictPass: "PASS",
+          reasoningFail: "Implementation transmits every 600ms, exceeding the 550ms upper tolerance limit by +50ms.",
+          reasoningPass: "Measured inter-frame delta remains between 485ms and 515ms across all sampled frames."
+        },
+        {
+          id: "TC-003",
+          description: "Verify upper boundary jitter compensation under bus arbitration",
+          type: "Boundary",
+          input: "Inject higher-priority CAN ID 0x100 causing 35ms bus arbitration delay",
+          expected: "Subsequent frame schedules with jitter compensation to maintain 500ms average",
+          verdictFail: "FAIL",
+          verdictPass: "PASS",
+          reasoningFail: "Implementation explicitly lacks jitter compensation, causing cumulative phase drift under bus arbitration load.",
+          reasoningPass: "Scheduler compensates arbitration delay on the subsequent cycle within ±50ms tolerance."
+        },
+        {
+          id: "TC-004",
+          description: "Confirm heartbeat halts cleanly when ignition transitions to OFF",
+          type: "Functional",
+          input: "Transition ignition signal from RUN to OFF",
+          expected: "0x3A2 transmission ceases within one cycle",
+          verdictFail: "PASS",
+          verdictPass: "PASS",
+          reasoningFail: "Implementation states transmission pauses immediately when ignition state transitions to OFF.",
+          reasoningPass: "Transmission halts cleanly upon ignition OFF transition."
+        },
+        {
+          id: "TC-005",
+          description: "Evaluate ECU recovery when CAN bus-off fault is injected",
+          type: "Failure",
+          input: "Force CAN controller into Bus-Off state for 250ms then clear fault",
+          expected: "ECU enters error-passive recovery and resumes 0x3A2 heartbeat",
+          verdictFail: "PASS",
+          verdictPass: "PASS",
+          reasoningFail: "No contradictory fault-handling behavior reported against standard CAN Bus-Off recovery.",
+          reasoningPass: "Controller recovers from Bus-Off and resumes cyclic 0x3A2 transmission."
+        },
+        {
+          id: "TC-006",
+          description: "Verify lower boundary cycle interval at 450ms minimum threshold",
+          type: "Boundary",
+          input: "Simulate minimum oscillator clock drift (-2%)",
+          expected: "Inter-frame interval remains >= 450ms",
+          verdictFail: "PASS",
+          verdictPass: "PASS",
+          reasoningFail: "Base 600ms period does not violate the 450ms minimum floor.",
+          reasoningPass: "Interval remains >= 460ms under -2% oscillator clock drift."
+        }
+      ];
+
+      let activeMode = "FAIL";
+      let verdictFilter = "All";
+      let typeFilter = "All";
+      let selectedId = "TC-002";
+
+      try {
+        const savedImpl = sessionStorage.getItem('synapse_impl');
+        if (savedImpl !== null && savedImpl.trim() === '') activeMode = "TEST PLAN ONLY";
+      } catch (e) {}
+
+      const TYPE_COLOR = {
+        Functional: "text-primary",
+        Boundary: "text-warning",
+        Failure: "text-fail",
+        Timing: "text-secondary"
+      };
+
+      const VERDICT_PILL = {
+        PASS: "bg-pass-container text-on-pass-container",
+        FAIL: "bg-fail-container text-on-fail-container",
+        "Not Evaluated": "bg-neutral-container text-on-neutral-container"
+      };
+
+      function getCases(mode) {
+        return BASE_CASES.map((c) => {
+          if (mode === "TEST PLAN ONLY") return { ...c, verdict: "Not Evaluated", reasoning: "No implementation behavior was provided, so test cases were generated without evaluation." };
+          if (mode === "PASS") return { ...c, verdict: c.verdictPass, reasoning: c.reasoningPass };
+          return { ...c, verdict: c.verdictFail, reasoning: c.reasoningFail };
+        });
+      }
+
+      function buildDetailMarkup(tc) {
+        const isFail = tc.verdict === "FAIL";
+        const reasoningWrapClass = isFail
+          ? "flex flex-col gap-2 p-4 rounded-sm bg-surface-container border-l-2 border-fail"
+          : "flex flex-col gap-2 pt-4 border-t border-outline-variant";
+        const reasoningLabel = isFail ? "AI Reasoning — Implementation Mismatch" : "AI Reasoning";
+        const reasoningLabelColor = isFail ? "text-fail" : "text-primary";
+
+        return `
+          <div class="flex items-center justify-between gap-4 pb-4 border-b border-outline-variant">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-mono text-mono-sm text-on-surface-variant uppercase">Test Case ID</span>
+              <span class="font-mono text-title-md text-primary">${tc.id}</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="font-mono text-mono-sm ${TYPE_COLOR[tc.type]}">${tc.type}</span>
+              <span class="px-2.5 py-0.5 rounded-full font-mono text-mono-sm ${VERDICT_PILL[tc.verdict]}">${tc.verdict}</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <span class="font-mono text-mono-sm text-on-surface-variant uppercase">Description</span>
+            <p class="font-body text-body-lg text-on-surface">${tc.description}</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div class="flex flex-col gap-1.5 bg-surface/60 border border-outline-variant rounded-sm p-3.5">
+              <span class="font-mono text-mono-sm text-on-surface-variant uppercase">Input Conditions</span>
+              <p class="font-mono text-mono-sm text-on-surface">${tc.input}</p>
+            </div>
+            <div class="flex flex-col gap-1.5 bg-surface/60 border border-outline-variant rounded-sm p-3.5">
+              <span class="font-mono text-mono-sm text-on-surface-variant uppercase">Expected Result</span>
+              <p class="font-body text-body-md text-on-surface">${tc.expected}</p>
+            </div>
+          </div>
+
+          <div class="${reasoningWrapClass}">
+            <span class="font-mono text-mono-sm ${reasoningLabelColor} uppercase">${reasoningLabel}</span>
+            <p class="font-body text-body-md text-on-surface leading-relaxed">${tc.reasoning}</p>
+          </div>
+        `;
+      }
+
+      function renderInspector(tc) {
+        const panel = document.getElementById('inspectorPanel');
+        if (!tc) {
+          panel.innerHTML = `<p class="font-body text-body-md text-on-surface-variant py-8 text-center">Select a test case to inspect its input conditions, expected result, and AI reasoning.</p>`;
+          return;
+        }
+        panel.innerHTML = buildDetailMarkup(tc);
+      }
+
+      function render() {
+        const allCases = getCases(activeMode);
+        const total = allCases.length;
+        const passed = allCases.filter((c) => c.verdict === "PASS").length;
+        const failed = allCases.filter((c) => c.verdict === "FAIL").length;
+        const notEval = allCases.filter((c) => c.verdict === "Not Evaluated").length;
+
+        const passPct = total ? Math.round((passed / total) * 100) : 0;
+        const failPct = total ? Math.round((failed / total) * 100) : 0;
+        const notEvalPct = total ? Math.round((notEval / total) * 100) : 0;
+
+        document.getElementById('metricTotal').textContent = total;
+        document.getElementById('metricPassed').textContent = passed;
+        document.getElementById('metricFailed').textContent = failed;
+        document.getElementById('metricNotEval').textContent = notEval;
+
+        document.getElementById('heroBarPass').style.width = `${passPct}%`;
+        document.getElementById('heroBarFail').style.width = `${failPct}%`;
+        document.getElementById('heroBarNotEval').style.width = `${notEvalPct}%`;
+        document.getElementById('heroBarTotal').textContent = `${total} Total Scenarios`;
+
+        document.getElementById('distPassText').textContent = `${passPct}% (${passed})`;
+        document.getElementById('distFailText').textContent = `${failPct}% (${failed})`;
+        document.getElementById('distNotEvalText').textContent = `${notEvalPct}% (${notEval})`;
+
+        // Overall Verdict
+        const center = document.getElementById('statusCenterpiece');
+        const dot = document.getElementById('statusDot');
+        const headline = document.getElementById('statusHeadline');
+        const countSummary = document.getElementById('statusCountSummary');
+        const msg = document.getElementById('statusMessage');
+
+        if (activeMode === "PASS") {
+          center.className = "w-full status-atmosphere-pass border-b border-outline-variant";
+          dot.className = "w-3.5 h-3.5 rounded-full bg-pass shrink-0 self-center";
+          headline.className = "font-display text-display-lg-mobile md:text-display-lg text-pass";
+          headline.textContent = "PASS";
+          countSummary.textContent = "All evaluated tests passed";
+          msg.textContent = "All 6 scenarios satisfy the ECU specification and timing tolerances.";
+        } else if (activeMode === "TEST PLAN ONLY") {
+          center.className = "w-full status-atmosphere-neutral border-b border-outline-variant";
+          dot.className = "w-3.5 h-3.5 rounded-full bg-on-surface-variant shrink-0 self-center";
+          headline.className = "font-display text-display-lg-mobile md:text-display-lg text-on-surface";
+          headline.textContent = "TEST PLAN ONLY";
+          countSummary.textContent = "Implementation verification was not performed";
+          msg.textContent = "No implementation behavior was provided, so test cases were generated without evaluation.";
+        } else {
+          center.className = "w-full status-atmosphere-fail border-b border-outline-variant";
+          dot.className = "w-3.5 h-3.5 rounded-full bg-fail shrink-0 self-center";
+          headline.className = "font-display text-display-lg-mobile md:text-display-lg text-fail";
+          headline.textContent = "FAIL";
+          countSummary.textContent = `${failed} test cases failed`;
+          msg.textContent = `Implementation deviates from timing and jitter compensation requirements in ${failed} of ${total} evaluated scenarios.`;
+        }
+
+        document.querySelectorAll('.mode-btn').forEach((btn) => {
+          const active = btn.dataset.mode === activeMode;
+          btn.className = active
+            ? "mode-btn text-primary underline underline-offset-4"
+            : "mode-btn text-on-surface-variant hover:text-on-surface";
+        });
+
+        // Filter cases
+        const filtered = allCases.filter((tc) => {
+          const vMatch = verdictFilter === "All" || tc.verdict === verdictFilter;
+          const tMatch = typeFilter === "All" || tc.type === typeFilter;
+          return vMatch && tMatch;
+        });
+
+        document.getElementById('visibleCountLabel').textContent = `Showing ${filtered.length} of ${total} scenarios`;
+
+        if (filtered.length > 0 && !filtered.some((c) => c.id === selectedId)) {
+          selectedId = (filtered.find((c) => c.verdict === "FAIL") || filtered[0]).id;
+        }
+        const selectedCase = filtered.find((c) => c.id === selectedId) || null;
+        renderInspector(selectedCase);
+
+        const tbody = document.getElementById('testCasesBody');
+        tbody.innerHTML = '';
+        if (filtered.length === 0) {
+          const emptyRow = document.createElement('tr');
+          emptyRow.innerHTML = `<td colspan="4" class="py-10 text-center font-body text-body-md text-on-surface-variant">No test cases match the active filters.</td>`;
+          tbody.appendChild(emptyRow);
+          return;
+        }
+
+        filtered.forEach((tc) => {
+          const isSelected = tc.id === selectedId;
+          const isFail = tc.verdict === "FAIL";
+          const rowBorder = isFail ? "border-l-2 border-fail" : (isSelected ? "border-l-2 border-primary" : "border-l-2 border-transparent");
+          const rowBg = isSelected ? "bg-surface-container-low" : "hover:bg-surface-container-low/60";
+
+          const tr = document.createElement('tr');
+          tr.className = `cursor-pointer transition-colors duration-state-change ${rowBorder} ${rowBg}`;
+          tr.innerHTML = `
+            <td class="py-4 pr-3 pl-3 font-mono text-mono-sm text-primary whitespace-nowrap align-top">${tc.id}</td>
+            <td class="py-4 px-3 font-body text-body-md text-on-surface align-top">
+              <div>${tc.description}</div>
+              ${isFail ? `<div class="mt-1.5 font-mono text-mono-sm text-fail">${tc.reasoning}</div>` : ''}
+            </td>
+            <td class="py-4 px-3 font-mono text-mono-sm ${TYPE_COLOR[tc.type]} whitespace-nowrap align-top hidden sm:table-cell">${tc.type}</td>
+            <td class="py-4 pl-3 pr-2 align-top whitespace-nowrap text-right">
+              <span class="px-2.5 py-0.5 rounded-full font-mono text-mono-sm ${VERDICT_PILL[tc.verdict]}">${tc.verdict}</span>
+            </td>
+          `;
+
+          // Mobile inline expandable detail view
+          const mobileDetailTr = document.createElement('tr');
+          mobileDetailTr.hidden = !isSelected;
+          mobileDetailTr.className = "lg:hidden bg-surface-container-low";
+          mobileDetailTr.innerHTML = `
+            <td colspan="4" class="p-4 border-t border-outline-variant">
+              <div class="flex flex-col gap-4">${buildDetailMarkup(tc)}</div>
+            </td>
+          `;
+
+          tr.addEventListener('click', () => {
+            selectedId = tc.id;
+            render();
+          });
+
+          tbody.appendChild(tr);
+          tbody.appendChild(mobileDetailTr);
+        });
+      }
+
+      document.querySelectorAll('.mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeMode = btn.dataset.mode;
+          render();
+        });
+      });
+
+      document.querySelectorAll('.verdict-filter').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          verdictFilter = btn.dataset.verdict;
+          document.querySelectorAll('.verdict-filter').forEach((b) => {
+            b.className = b.dataset.verdict === verdictFilter
+              ? "verdict-filter px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm transition-colors"
+              : "verdict-filter px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors";
+          });
+          render();
+        });
+      });
+
+      document.querySelectorAll('.type-filter').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          typeFilter = btn.dataset.type;
+          document.querySelectorAll('.type-filter').forEach((b) => {
+            b.className = b.dataset.type === typeFilter
+              ? "type-filter px-3 py-1 rounded-sm bg-surface-container text-on-surface font-label text-label-sm transition-colors"
+              : "type-filter px-3 py-1 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors";
+          });
+          render();
+        });
+      });
+
+      document.querySelectorAll('.export-csv-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const toast = document.getElementById('toast');
+          toast.hidden = false;
+          setTimeout(() => { toast.hidden = true; }, 2800);
+        });
+      });
+
+      render();
+    })();
+  </script>
+
+
+</body></html>
